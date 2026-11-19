@@ -3,77 +3,172 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Portfolio di Eleonora Gagliardi, Junior Web Developer." />
+    <meta name="description" content="Portfolio di Eleonora Gagliardi, Junior Web Developer frontend con basi backend." />
+    <meta name="theme-color" content="#fcfbff" />
     <title>Eleonora Gagliardi — Junior Web Developer</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
   </head>
   <body>
     <header class="site-header">
-      <a class="logo" href="#home" aria-label="Torna all'inizio">e<span>.</span>g</a>
-      <nav aria-label="Navigazione principale">
+      <a class="logo" href="#home" aria-label="Eleonora Gagliardi, torna all'inizio">e<span>.</span>g</a>
+      <nav class="main-nav" aria-label="Navigazione principale">
         <a href="#about">Profilo</a>
         <a href="#skills">Competenze</a>
+        <a href="#projects">Progetti</a>
         <a href="#journey">Percorso</a>
+        <a href="#contacts">Contatti</a>
       </nav>
       <button class="theme-toggle" type="button" aria-label="Attiva tema scuro" aria-pressed="false">
-        <span class="sun">☀</span><span class="moon">☾</span>
+        <span class="sun" aria-hidden="true">☀</span><span class="moon" aria-hidden="true">☾</span>
       </button>
     </header>
 
     <main id="home">
-      <section class="hero container">
-        <div class="hero-copy">
-          <p class="eyebrow"><span></span> Junior web developer · Cosenza</p>
-          <h1>Dal <em>cibo</em><br />al <strong>codice.</strong></h1>
-          <p class="intro">Trasformo curiosità, precisione e un pizzico di creatività in esperienze web semplici da usare.</p>
+      <section class="hero container" aria-labelledby="hero-title">
+        <div class="hero-copy reveal">
+          <p class="eyebrow"><span class="eyebrow-line"></span> JUNIOR WEB DEVELOPER <span class="eyebrow-dot">·</span> COSENZA</p>
+          <h1 id="hero-title">Il web prende<br />forma <em>nel codice.</em></h1>
+          <p class="intro">Progetto esperienze web con curiosità e attenzione ai dettagli. Sviluppo frontend con React e JavaScript e sto approfondendo le basi backend.</p>
           <div class="hero-actions">
-            <a class="button" href="mailto:ele24980@gmail.com">Scrivimi <span>↗</span></a>
-            <a class="text-link" href="#journey">Scopri il mio percorso <span>↓</span></a>
+            <a class="button button-primary" href="#projects">Esplora i progetti <span aria-hidden="true">↘</span></a>
+            <a class="button button-quiet" href="#contacts">Contattami <span aria-hidden="true">↘</span></a>
+          </div>
+          <div class="hero-note"><span class="availability-dot" aria-hidden="true"></span> Disponibile per opportunità junior e stage</div>
+        </div>
+
+        <div class="hero-visual reveal reveal-delay" aria-describedby="treat-hint">
+          <div class="treat-glow" aria-hidden="true"></div>
+          <div class="treat-orbit treat-orbit-a" aria-hidden="true"></div>
+          <div class="treat-orbit treat-orbit-b" aria-hidden="true"></div>
+          <span class="treat-orbit-label treat-label-top" aria-hidden="true">CURIOSITÀ · CREATIVITÀ · CODICE</span>
+
+          <button class="treat-button treat-pizza" type="button" aria-pressed="false" aria-label="Trasforma la pizzetta in HTML" data-food="PIZZETTA" data-code="HTML5" data-technology="Struttura e contenuto">
+            <span class="treat-art" aria-hidden="true">
+              <svg class="food-icon pizza-icon" viewBox="0 0 120 120"><ellipse cx="60" cy="99" rx="37" ry="8" fill="#402b501c"/><path d="M19 37 98 20 76 99c-2 8-13 10-18 3L19 37Z" fill="#d98b4e"/><path d="M25 39 92 25 73 91c-1 4-6 5-9 1L25 39Z" fill="#ffd783"/><path d="M25 39 92 25" stroke="#b66c3b" stroke-width="7" stroke-linecap="round"/><circle cx="48" cy="47" r="5" fill="#e7666d"/><circle cx="69" cy="42" r="4" fill="#e7666d"/><circle cx="62" cy="66" r="5" fill="#e7666d"/><path d="m40 62 7 2m15 18 6 2m3-48 5 1" stroke="#70a86e" stroke-width="3" stroke-linecap="round"/></svg>
+              <span class="morph-code pizza-code"><b>&lt;/&gt;</b><small>HTML5</small></span>
+            </span>
+            <span class="treat-caption" aria-hidden="true"></span><span class="treat-tech" aria-hidden="true"></span>
+          </button>
+
+          <button class="treat-button treat-coffee" type="button" aria-pressed="false" aria-label="Trasforma il caffè in JavaScript" data-food="CAFFÈ" data-code="JS" data-technology="JavaScript">
+            <span class="treat-art" aria-hidden="true">
+              <svg class="food-icon coffee-icon" viewBox="0 0 120 120"><ellipse cx="57" cy="99" rx="39" ry="8" fill="#402b501c"/><path d="M31 44h51v28a24 24 0 0 1-24 24h-3a24 24 0 0 1-24-24V44Z" fill="#fff9f1" stroke="#bca7d2" stroke-width="3"/><path d="M82 51h9a12 12 0 0 1 0 24h-9" fill="none" stroke="#bca7d2" stroke-width="5"/><path d="M38 51h37v20a18 18 0 0 1-18 18h-1a18 18 0 0 1-18-18V51Z" fill="#9e6249"/><ellipse cx="56" cy="51" rx="18" ry="6" fill="#543329"/><path d="M49 33c-7-7 5-9 0-16m15 16c-7-7 5-9 0-16" fill="none" stroke="#b59bcf" stroke-width="3" stroke-linecap="round"/><path d="M26 100h61" stroke="#c7b6d8" stroke-width="4" stroke-linecap="round"/></svg>
+              <span class="morph-code coffee-code"><b>JS</b><small>const idea = …</small></span>
+            </span>
+            <span class="treat-caption" aria-hidden="true"></span><span class="treat-tech" aria-hidden="true"></span>
+          </button>
+
+          <button class="treat-button treat-gelato" type="button" aria-pressed="false" aria-label="Trasforma il gelato in React" data-food="GELATO" data-code="REACT" data-technology="Componenti riutilizzabili">
+            <span class="treat-art" aria-hidden="true">
+              <svg class="food-icon gelato-icon" viewBox="0 0 120 120"><ellipse cx="61" cy="103" rx="30" ry="7" fill="#402b501c"/><path d="m33 53 30 48 27-50-57 2Z" fill="#d29a66"/><path d="m39 61 21 33 19-35" fill="none" stroke="#edc18f" stroke-width="3"/><circle cx="47" cy="46" r="21" fill="#c995ec"/><circle cx="73" cy="45" r="22" fill="#f3a5b2"/><circle cx="61" cy="29" r="19" fill="#f7d68f"/><circle cx="40" cy="43" r="3" fill="#fff"/><circle cx="77" cy="39" r="3" fill="#fff"/><path d="m54 28 3 2m14 22 4 1" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>
+              <span class="morph-code gelato-code"><b>&lt;R /&gt;</b><small>React</small></span>
+            </span>
+            <span class="treat-caption" aria-hidden="true"></span><span class="treat-tech" aria-hidden="true"></span>
+          </button>
+
+          <p class="treat-hint" id="treat-hint">TOCCA UN INGREDIENTE PER VEDERE COSA DIVENTA</p>
+          <span class="treat-spark treat-spark-a" aria-hidden="true">✳</span><span class="treat-spark treat-spark-b" aria-hidden="true">✦</span>
+        </div>
+        <a class="scroll-cue" href="#about"><span></span> SCROLL TO EXPLORE</a>
+      </section>
+
+      <section class="about-section container section-block" id="about" aria-labelledby="about-title">
+        <div class="section-kicker reveal"><span>01</span><span>PROFILO</span><i></i></div>
+        <div class="about-layout">
+          <div class="about-heading reveal"><p class="display-overline">UN PERCORSO IN EVOLUZIONE</p><h2 id="about-title">Solide basi.<br /><em>Spazio per crescere.</em></h2><div class="about-mark">EG<span>©26</span></div></div>
+          <div class="about-copy reveal reveal-delay">
+            <p class="about-lead">Sono Eleonora, Junior Web Developer con diploma in Sistemi Informativi Aziendali e percorso Develhope completato a giugno 2026.</p>
+            <p>Ho realizzato applicazioni web con React e JavaScript, lavorando con componenti, stato, richieste API e gestione dei dati. In parallelo sto approfondendo Python, Flask, SQLAlchemy e PostgreSQL con un progetto personale.</p>
+            <p>Il lavoro a contatto con il pubblico mi ha insegnato a comunicare, gestire le priorità e affrontare problemi pratici insieme al team. Cerco un'opportunità junior o uno stage in cui continuare a imparare.</p>
+            <a class="inline-link" href="mailto:ele24980@gmail.com">Parliamone <span aria-hidden="true">↗</span></a>
           </div>
         </div>
-        <div class="hero-art" aria-label="Illustrazione di un piatto con elementi di codice">
-          <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
-          <div class="dish"><div class="dish-inner"><span class="code-bracket">&lt;/&gt;</span><span class="leaf leaf-a">✦</span><span class="leaf leaf-b">✦</span><span class="tomato"></span><span class="noodle noodle-a"></span><span class="noodle noodle-b"></span></div></div>
-          <p class="art-label">made with <b>cura</b> + curiosità</p>
+        <div class="about-facts reveal">
+          <div><span>BASE</span><strong>Cosenza, Italia</strong></div>
+          <div><span>FOCUS</span><strong>Frontend · Basi backend</strong></div>
+          <div><span>FORMAZIONE</span><strong>Develhope · 2026</strong></div>
         </div>
       </section>
 
-      <section class="statement container" id="about">
-        <p class="section-number">01 / PROFILO</p>
-        <h2>Una nuova ricetta<br />per il <span>digitale.</span></h2>
-        <div class="statement-text"><p>Sono una sviluppatrice web junior in formazione, con basi solide nello sviluppo front-end e tanta voglia di continuare a imparare.</p><p>Il lavoro a contatto con le persone mi ha insegnato ad ascoltare, gestire le priorità e trovare soluzioni: ingredienti che porto anche nel codice.</p></div>
-      </section>
-
-      <section class="skills-section" id="skills">
+      <section class="skills-section section-block" id="skills" aria-labelledby="skills-title">
         <div class="container">
-          <p class="section-number">02 / LA DISPENSA</p>
-          <div class="section-heading"><h2>Gli ingredienti<br />che uso ogni giorno.</h2><p>Una selezione delle tecnologie e delle qualità che sto coltivando nel mio percorso.</p></div>
+          <div class="section-kicker reveal"><span>02</span><span>COMPETENZE</span><i></i></div>
+          <div class="section-heading reveal"><div><p class="display-overline">STACK & APPROCCIO</p><h2 id="skills-title">Strumenti per<br /><em>costruire sul web.</em></h2></div><p>Competenze e tecnologie riportate nel curriculum, con il livello di approfondimento dichiarato.</p></div>
           <div class="skills-grid">
-            <article class="skill-card featured"><span class="card-icon">&lt;/&gt;</span><h3>Front-end</h3><p>HTML5 · CSS3 · JavaScript</p><small>Struttura, stile e interazioni per il web.</small></article>
-            <article class="skill-card"><span class="card-icon">⚛</span><h3>Framework</h3><p>React · TypeScript</p><small>Conoscenze di base, in continua evoluzione.</small></article>
-            <article class="skill-card"><span class="card-icon">⌘</span><h3>Workflow</h3><p>Git · GitHub · Database</p><small>Versionamento e concetti base di SQL.</small></article>
-            <article class="skill-card soft-skills"><span class="card-icon">✳</span><h3>Soft skill</h3><p>Problem solving · Teamwork</p><small>Comunicazione, priorità e apprendimento continuo.</small></article>
+            <article class="skill-card reveal"><div class="skill-card-head"><span class="skill-icon" aria-hidden="true">&lt;/&gt;</span><span class="skill-index">01</span></div><p class="skill-level">ACQUISITE E APPLICATE</p><h3>Frontend</h3><div class="skill-tags"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>React</span></div><p class="skill-note">Interfacce, componenti e stato nelle applicazioni web.</p></article>
+            <article class="skill-card reveal reveal-delay"><div class="skill-card-head"><span class="skill-icon" aria-hidden="true">{ }</span><span class="skill-index">02</span></div><p class="skill-level">IN APPROFONDIMENTO</p><h3>Backend & dati</h3><div class="skill-tags"><span>Python</span><span>Flask</span><span>SQL</span><span>SQLAlchemy</span><span>PostgreSQL</span></div><p class="skill-note">Basi backend sviluppate nel progetto Gestionale Palestra.</p></article>
+            <article class="skill-card reveal"><div class="skill-card-head"><span class="skill-icon" aria-hidden="true">⌘</span><span class="skill-index">03</span></div><p class="skill-level">BASI E WORKFLOW</p><h3>Strumenti</h3><div class="skill-tags"><span>TypeScript · basi</span><span>Git</span><span>GitHub</span></div><p class="skill-note">Versionamento e strumenti per lavorare sul codice.</p></article>
+            <article class="skill-card reveal reveal-delay"><div class="skill-card-head"><span class="skill-icon" aria-hidden="true">✳</span><span class="skill-index">04</span></div><p class="skill-level">COMPETENZE TRASVERSALI</p><h3>Collaborazione</h3><div class="skill-tags"><span>Problem solving</span><span>Comunicazione</span><span>Teamwork</span><span>Priorità</span></div><p class="skill-note">Apprendimento continuo e attenzione al servizio.</p></article>
           </div>
+          <div class="languages reveal"><span class="language-label">LINGUE</span><span>Italiano <b>madrelingua</b></span><i></i><span>Inglese <b>intermedio</b></span></div>
         </div>
       </section>
 
-      <section class="journey container" id="journey">
-        <p class="section-number">03 / IL PERCORSO</p>
-        <h2>Esperienza e<br /><span>formazione.</span></h2>
-        <div class="timeline">
-          <article><div class="timeline-year">2026</div><div><p class="timeline-type">FORMAZIONE</p><h3>Corso Sviluppatore Web</h3><p>Develhope · Attestato conseguito a giugno 2026</p></div></article>
-          <article><div class="timeline-year">2018—26</div><div><p class="timeline-type">ESPERIENZA</p><h3>Cameriera · Banconista · Operatrice telefonica</h3><p>Contatto diretto con il cliente, gestione di richieste e priorità, strumenti digitali per ordini e cassa.</p></div></article>
-          <article><div class="timeline-year">—</div><div><p class="timeline-type">ISTRUZIONE</p><h3>Diploma in Sistemi Informativi Aziendali</h3><p>Una base informatica che oggi porto nello sviluppo web.</p></div></article>
+      <section class="projects-section container section-block" id="projects" aria-labelledby="projects-title">
+        <div class="section-kicker reveal"><span>03</span><span>PROGETTI SELEZIONATI</span><i></i></div>
+        <div class="section-heading projects-heading reveal"><div><p class="display-overline">DAL CONCEPT ALL'IMPLEMENTAZIONE</p><h2 id="projects-title">Lavori che<br /><em>parlano da sé.</em></h2></div><p>Progetti formativi e personali. Le anteprime sono illustrazioni concettuali, non screenshot delle applicazioni.</p></div>
+        <div class="projects-list">
+          <article class="project-card project-flicker reveal">
+            <div class="project-preview preview-flicker" aria-hidden="true">
+              <div class="preview-top"><span>F /</span><span>GROUP WATCH · 04 ONLINE</span><span>•••</span></div>
+              <div class="flicker-content"><div class="film-poster poster-one"><span>01</span><b>THE<br />LAST<br />NIGHT</b><i>DRAMA · 2024</i></div><div class="film-poster poster-two"><span>02</span><b>AFTER<br />THE<br />GLOW</b><i>SCI-FI · 2023</i></div><div class="film-poster poster-three"><span>03</span><b>MOON<br />RIVER</b><i>ADVENTURE · 2025</i></div></div>
+              <div class="vote-bar"><span>ROOM / CINEMA-04</span><span class="vote-progress"><i></i></span><b>VOTE</b></div>
+              <span class="preview-orbit"></span>
+            </div>
+            <div class="project-info"><div class="project-meta"><span>01 / PROGETTO DEVELHOPE</span><span>WEB APP</span></div><h3>Flicker</h3><p>Una web app per scegliere un film in gruppo. Crea o raggiungi stanze condivise, vota i titoli e trova quello compatibile con le preferenze di tutti. Il catalogo è integrato con TMDB.</p><ul class="project-stack" aria-label="Tecnologie usate"><li>React · Vite</li><li>Tailwind CSS</li><li>React Router DOM</li><li>LocalStorage</li><li>API TMDB</li></ul><p class="project-note">Repository dedicata non indicata nel CV.</p></div>
+          </article>
+
+          <article class="project-card project-pokemon reveal">
+            <div class="project-preview preview-pokemon" aria-hidden="true">
+              <div class="pokedex-top"><span>POKÉMON SKILL</span><span>№ 025</span></div>
+              <div class="poke-search"><span>⌕</span> Cerca un Pokémon <b>↵</b></div>
+              <div class="pokemon-display"><div class="poke-halo"><span class="poke-spark spark-a">✦</span><span class="poke-spark spark-b">✳</span><div class="poke-ball"><i></i></div></div><div class="poke-stats"><span>ELECTRIC · #025</span><b>Pikachu</b><div><i style="--stat:82%"></i></div><small>HP <b>35</b><em>ATK <b>55</b></em></small></div></div>
+              <div class="poke-footer"><span>DATA FETCHED FROM API</span><span>01 / 151</span></div>
+            </div>
+            <div class="project-info"><div class="project-meta"><span>02 / PROGETTO PERSONALE</span><span>REACT APP</span></div><h3>Pokémon Skill</h3><p>Un'applicazione per cercare Pokémon e consultare i dati ricevuti tramite API, con richieste asincrone e stato gestito nell'interfaccia.</p><ul class="project-stack" aria-label="Tecnologie usate"><li>React</li><li>JavaScript</li><li>useState</li><li>fetch</li><li>API</li></ul><a class="project-visit" href="https://github.com/4mn3s1498/pokemonSkill">Repository pokemonSkill <span aria-hidden="true">↗</span></a></div>
+          </article>
+
+          <article class="project-card project-gym reveal">
+            <div class="project-preview preview-gym" aria-hidden="true">
+              <aside class="gym-sidebar"><span>GP<span class="gym-dot">.</span></span><i class="gym-active">▦</i><i>♙</i><i>◷</i><i>⚙</i></aside>
+              <div class="gym-dashboard"><div class="gym-head"><span>GESTIONALE PALESTRA <b>/ OVERVIEW</b></span><span>API STATUS <i></i></span></div><h4>Panoramica gestionale</h4><div class="gym-metrics"><div><small>ISCRITTI</small><b>CRUD</b><i>gestione dati</i></div><div><small>ABBONAMENTI</small><b>REST</b><i>endpoint</i></div><div><small>DATABASE</small><b>SQL</b><i>relazioni</i></div></div><div class="gym-table"><div><span>RISORSA</span><span>OPERAZIONE</span><span>STATO</span></div><div><b>Iscritti</b><span>GET · POST</span><em>● OK</em></div><div><b>Abbonamenti</b><span>GET · PUT</span><em>● OK</em></div><div><b>Turni</b><span>POST · DELETE</span><em>● OK</em></div></div></div>
+            </div>
+            <div class="project-info"><div class="project-meta"><span>03 / PROGETTO PERSONALE</span><span>IN SVILUPPO</span></div><h3>Gestionale Palestra</h3><p>Backend per gestire iscritti, allenatori, abbonamenti, turni, schede e macchinari. Sviluppo di API REST e operazioni CRUD con relazioni tra tabelle e gestione delle risposte HTTP.</p><ul class="project-stack" aria-label="Tecnologie usate"><li>Python</li><li>Flask</li><li>SQLAlchemy</li><li>PostgreSQL</li></ul><a class="project-visit" href="https://github.com/4mn3s1498/Palestra">Repository Palestra <span aria-hidden="true">↗</span></a></div>
+          </article>
+        </div>
+        <div class="projects-bottom reveal"><span>ALTRO CODICE, ALTRE IDEE.</span><a class="inline-link" href="https://github.com/4mn3s1498">Tutti i repository GitHub <span aria-hidden="true">↗</span></a></div>
+      </section>
+
+      <section class="journey-section section-block" id="journey" aria-labelledby="journey-title">
+        <div class="container">
+          <div class="section-kicker reveal"><span>04</span><span>PERCORSO</span><i></i></div>
+          <div class="journey-layout"><div class="journey-intro reveal"><p class="display-overline">ESPERIENZA & FORMAZIONE</p><h2 id="journey-title">Ogni percorso<br />aggiunge <em>prospettiva.</em></h2><p>Dalle competenze di relazione alla formazione tecnica: esperienze diverse che oggi porto nel lavoro di sviluppo.</p></div>
+            <div class="journey-list">
+              <article class="journey-item reveal"><div class="journey-date">06 / 2026</div><div class="journey-marker"><i></i></div><div class="journey-detail"><span>FORMAZIONE · DEVELHOPE</span><h3>Corso Sviluppatore Web</h3><p>Percorso nello sviluppo web frontend e nelle basi dello sviluppo software.</p></div></article>
+              <article class="journey-item reveal"><div class="journey-date">2018 — 2026</div><div class="journey-marker"><i></i></div><div class="journey-detail"><span>ESPERIENZA · COSENZA</span><h3>Cameriera / Banconista / Operatrice telefonica</h3><p>Contatto con il cliente, gestione delle richieste e delle priorità, risoluzione di problemi operativi e collaborazione con il team. Uso di strumenti digitali per ordini e cassa.</p></div></article>
+              <article class="journey-item reveal"><div class="journey-date">DIPLOMA</div><div class="journey-marker"><i></i></div><div class="journey-detail"><span>ISTRUZIONE</span><h3>Sistemi Informativi Aziendali</h3><p>Percorso di studi in ambito informatico, economico e gestionale.</p></div></article>
+            </div>
+          </div>
         </div>
       </section>
     </main>
 
-    <footer>
-      <div class="container footer-inner"><div><p class="eyebrow"><span></span> Hai un'idea in mente?</p><h2>Parliamone.</h2></div><a class="footer-email" href="mailto:ele24980@gmail.com">ele24980@gmail.com <span>↗</span></a><div class="footer-meta"><span>© 2026 Eleonora Gagliardi</span><span>Cosenza, Italia</span></div></div>
+    <footer class="contact-footer" id="contacts">
+      <div class="footer-ambient" aria-hidden="true"></div>
+      <div class="container footer-content">
+        <div class="section-kicker footer-kicker reveal"><span>05</span><span>CONTATTI</span><i></i></div>
+        <div class="footer-main reveal"><div><p class="display-overline">HAI UN'IDEA IN MENTE?</p><h2>Costruiamola<br /><em>insieme.</em></h2></div><a class="button button-light" href="mailto:ele24980@gmail.com">Scrivimi una mail <span aria-hidden="true">↗</span></a></div>
+        <div class="footer-links reveal"><a href="mailto:ele24980@gmail.com">ele24980@gmail.com</a><a href="tel:+393407060642">340 706 0642</a><a href="https://linkedin.com/in/eleonora-gagliardi-">LinkedIn ↗</a><a href="https://github.com/4mn3s1498">GitHub ↗</a><a class="cv-link" href="Eleonora_Gagliardi_CV_Junior_Web_Developer.pdf" download>Scarica il CV <span aria-hidden="true">↓</span></a></div>
+        <div class="footer-bottom"><a class="logo footer-logo" href="#home" aria-label="Torna all'inizio">e<span>.</span>g</a><span>© 2026 Eleonora Gagliardi · Cosenza, Italia</span><a href="#home">TORNA SU ↑</a></div>
+      </div>
     </footer>
-    <script src="script.js"></script>
+    <div class="action-toast" id="action-toast" role="status" aria-live="polite" aria-atomic="true" hidden>
+      <span data-toast-message></span>
+      <button class="toast-copy" type="button">Copia email</button>
+    </div>
   </body>
 </html>
