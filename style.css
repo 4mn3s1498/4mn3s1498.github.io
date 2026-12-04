@@ -218,6 +218,21 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .poke-stats small b { color: #39284e; }
 .poke-footer { padding-top: 12px; border-top: 1px solid #ffffff91; font-size: 7px; }
 .preview-gym { display: grid; grid-template-columns: 48px 1fr; background: #241b31; color: #fff; }
+.preview-new { display: grid; place-items: center; padding: 22px; background: radial-gradient(ellipse at 75% 20%, #5a3d79, #241b31 72%); color: #fff; }
+.new-project-ui { width: min(100%, 430px); min-height: 255px; overflow: hidden; border: 1px solid #ffffff25; border-radius: 9px; background: #1a1424d9; box-shadow: 0 24px 60px #100a19a6; }
+.new-project-top { min-height: 38px; padding: 0 14px; display: flex; align-items: center; gap: 6px; border-bottom: 1px solid #ffffff18; color: #c6b7d4; font: 7px var(--mono); letter-spacing: .8px; }
+.new-project-top span { margin-right: auto; }
+.new-project-top i { width: 6px; height: 6px; border-radius: 50%; background: #9c79b6; }
+.new-project-body { position: relative; min-height: 216px; padding: 23px 25px; }
+.new-project-body > span { color: #c99af1; font: 7px var(--mono); letter-spacing: 1px; }
+.new-project-body strong { margin-top: 12px; display: block; font-size: clamp(24px, 4vw, 36px); line-height: 1.05; letter-spacing: -.06em; }
+.new-project-code { position: absolute; top: 28px; right: 24px; width: 34%; display: grid; gap: 9px; }
+.new-project-code i { height: 4px; border-radius: 5px; background: linear-gradient(90deg, #c18af0 0 22%, #ffffff26 22%); }
+.new-project-code i:nth-child(2) { width: 80%; margin-left: 12%; background: linear-gradient(90deg, #85d9b2 0 28%, #ffffff20 28%); }
+.new-project-code i:nth-child(3) { width: 92%; background: linear-gradient(90deg, #e8ad76 0 18%, #ffffff20 18%); }
+.new-project-code i:nth-child(4) { width: 68%; margin-left: 8%; }
+.new-project-stack { margin-top: 20px; display: flex; gap: 7px; }
+.new-project-stack b { padding: 6px 9px; border: 1px solid #ffffff24; border-radius: 4px; color: #e4d7f0; font: 7px var(--mono); }
 .gym-sidebar { padding: 18px 0; display: flex; flex-direction: column; align-items: center; gap: 20px; border-right: 1px solid #ffffff16; color: #bdacd1; }
 .gym-sidebar > span { color: #fff; font: 600 12px var(--mono); }
 .gym-sidebar > span span { color: #c995ff; }
@@ -327,14 +342,30 @@ body.dark .journey-marker i { background: var(--surface); }
   .project-preview { min-height: 290px; }
   .gym-dashboard { padding-inline: 14px; }
 }
+@media (max-width: 820px) {
+  .hero { min-height: 0; padding-top: 70px; padding-bottom: 95px; grid-template-columns: 1fr; gap: 0; }
+  .hero-copy { max-width: 680px; }
+  .hero-visual { min-height: 420px; }
+  .about-layout { grid-template-columns: 1fr; gap: 24px; }
+  .about-heading { min-height: 230px; }
+  .about-copy { max-width: none; padding: 20px 0 0; border-top: 1px solid var(--line); border-left: 0; }
+  .section-heading { align-items: flex-start; }
+  .section-heading > p { width: min(280px, 40%); }
+  .journey-layout { grid-template-columns: 1fr; gap: 30px; }
+  .journey-intro > p:last-child { max-width: 520px; }
+  .project-card, .project-card:nth-child(even) { grid-template-columns: 1fr; gap: 0; }
+  .project-card:nth-child(even) .project-preview { order: 0; }
+  .project-preview { min-height: 300px; }
+  .project-info, .project-card:nth-child(even) .project-info { padding: 22px 18px 18px; }
+}
 @media (max-width: 680px) {
   :target { scroll-margin-top: 14px; }
   .container, .site-header { width: min(100% - 32px, 1160px); }
-  .site-header { min-height: 58px; margin-top: 8px; padding: 0 12px 0 16px; gap: 10px; border-radius: 12px; }
+  .site-header { min-height: 58px; margin-top: 8px; padding: 0 10px 0 13px; gap: 8px; border-radius: 12px; }
   .logo { font-size: 19px; }
-  .main-nav { height: 58px; flex: 1; justify-content: flex-start; gap: 17px; overflow-x: auto; scrollbar-width: none; }
+  .main-nav { min-width: 0; height: 58px; flex: 1; justify-content: flex-start; gap: 14px; overflow-x: auto; scrollbar-width: none; }
   .main-nav::-webkit-scrollbar { display: none; }
-  .main-nav a { flex: none; font-size: 9px; }
+  .main-nav a { flex: none; font-size: 9px; white-space: nowrap; }
   .main-nav a::after { bottom: 10px; }
   .theme-toggle { width: 49px; height: 28px; }
   .sun, .moon { width: 20px; height: 20px; }
@@ -387,6 +418,10 @@ body.dark .journey-marker i { background: var(--surface); }
   .gym-dashboard { padding: 18px 11px; }
   .gym-dashboard h4 { margin-top: 18px; font-size: 14px; }
   .gym-metrics small { font-size: 5px; }
+  .preview-new { padding: 14px; }
+  .new-project-ui { min-height: 230px; }
+  .new-project-body { min-height: 192px; padding: 20px 16px; }
+  .new-project-code { right: 14px; }
   .projects-bottom { align-items: flex-start; flex-direction: column; gap: 12px; }
   .journey-section { padding: 68px 0 75px; }
   .journey-layout { padding-top: 38px; grid-template-columns: 1fr; gap: 24px; }
@@ -403,7 +438,7 @@ body.dark .journey-marker i { background: var(--surface); }
   .footer-bottom > span { order: 3; width: 100%; padding-bottom: 12px; }
 }
 @media (max-width: 390px) {
-  .main-nav { gap: 12px; }
+  .main-nav { gap: 10px; }
   .main-nav a { font-size: 8px; }
   .hero h1 { font-size: 53px; }
   .hero-visual { min-height: 355px; margin-inline: -12px; }
@@ -413,6 +448,28 @@ body.dark .journey-marker i { background: var(--surface); }
   .skill-card { min-height: 190px; }
   .project-preview { min-height: 250px; }
   .journey-item { grid-template-columns: 60px 14px 1fr; }
+}
+@media (max-width: 360px) {
+  .container, .site-header { width: calc(100% - 24px); }
+  .site-header { padding-inline: 9px; }
+  .main-nav { gap: 8px; }
+  .main-nav a { font-size: 7px; }
+  .theme-toggle { width: 44px; }
+  .hero h1 { font-size: 48px; }
+  .hero-visual { min-height: 330px; margin-inline: -8px; }
+  .treat-button { width: 108px; min-height: 124px; }
+  .treat-pizza { left: 0; }
+  .treat-coffee { right: 0; }
+  .treat-gelato { left: 29%; }
+  .about-facts div, .about-facts div:first-child { align-items: flex-start; gap: 8px; }
+  .journey-item { grid-template-columns: 52px 12px minmax(0, 1fr); gap: 6px; }
+  .journey-detail h3 { overflow-wrap: anywhere; }
+  .project-meta { flex-wrap: wrap; font-size: 7px; }
+  .pokemon-display { grid-template-columns: .8fr 1fr; }
+  .poke-halo { width: 105px; height: 105px; }
+  .poke-ball { width: 58px; height: 58px; }
+  .footer-main h2 { font-size: 54px; }
+  .footer-bottom { font-size: 7px; }
 }
 @media (hover: none) {
   .skill-card:active { transform: translateY(-5px) scale(1.01); border-color: #c77dff; background: var(--violet); color: white; }
